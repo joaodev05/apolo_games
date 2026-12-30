@@ -18,8 +18,8 @@ LIMIAR_FALA = float(sys.argv[4]) if len(sys.argv) > 4 else 0.05
 MODELO = sys.argv[5] if len(sys.argv) > 5 else "qwen3.5:2b"
 
 # Paleta: azul-noite, anel ciano e um coral só para erros.
-FUNDO = "#020814"  # v22 azul escuro ultra
-PAINEL = "#061A33"
+FUNDO = "#01040A"  # v26 design elaborado
+PAINEL = "#04101F"
 AZUL_ESCURO = "#0B2A52"
 AZUL = "#2E7CFF"
 CIANO = "#00CFFF"
@@ -1020,12 +1020,12 @@ class HUD:
         root.columnconfigure(0, weight=1)
         topo = tk.Frame(root, bg=FUNDO)
         topo.grid(row=0, column=0, sticky="ew", padx=int(30*s), pady=(int(16*s),0))
-        tk.Label(topo, text="J A R V I S", font=("Bahnschrift", 34, "bold"), fg=GELO, bg=FUNDO).pack(side="left")
+        tk.Label(topo, text="J A R V I S", font=("Bahnschrift", 42, "bold"), fg=GELO, bg=FUNDO).pack(side="left")
         self.relogio = tk.Label(topo, text="", font=("Bahnschrift", 13), fg=TENUE, bg=FUNDO)
         self.relogio.pack(side="right")
         centro = tk.Frame(root, bg=FUNDO)
         centro.grid(row=1, column=0)
-        self.tam = int(380 * s)
+        self.tam = int(420 * s)
         self.canvas = tk.Canvas(centro, width=self.tam, height=self.tam, bg=FUNDO, highlightthickness=0)
         self.canvas.pack()
         self.status = tk.Label(centro, text=STATUS["carregando"], font=("Bahnschrift", 14), fg=CIANO, bg=FUNDO)
