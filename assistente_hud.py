@@ -18,13 +18,13 @@ LIMIAR_FALA = float(sys.argv[4]) if len(sys.argv) > 4 else 0.05
 MODELO = sys.argv[5] if len(sys.argv) > 5 else "qwen3.5:2b"
 
 # Paleta: azul-noite, anel ciano e um coral só para erros.
-FUNDO = "#0D0305"  # v21 Ultron vermelho
-PAINEL = "#1A0508"
-AZUL_ESCURO = "#5E1B1B"
-AZUL = "#FF5C3D"
-CIANO = "#FF2A2A"
+FUNDO = "#020814"  # v22 azul escuro ultra
+PAINEL = "#061A33"
+AZUL_ESCURO = "#0B2A52"
+AZUL = "#2E7CFF"
+CIANO = "#00CFFF"
 GELO = "#F2F0FF"
-TENUE = "#C79D9D"
+TENUE = "#8FB8D8"
 ALERTA = "#FF5C7A"
 
 # PERFIL: edite aqui o que o Jarvis sabe sobre voce.
