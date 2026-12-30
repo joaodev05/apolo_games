@@ -1011,11 +1011,7 @@ class HUD:
         s = self.s
         root.title("Jarvis")
         root.configure(bg=FUNDO)
-        root.geometry("%dx%d" % (int(1280 * s), int(800 * s)))
-        try:
-            root.state("zoomed")
-        except Exception:
-            pass
+        root.geometry("%dx%d" % (int(1120 * s), int(720 * s)))  # v20 tamanho certo
         root.minsize(int(900 * s), int(620 * s))
         root.columnconfigure(1, weight=1)
         root.rowconfigure(0, weight=1)
@@ -1026,7 +1022,7 @@ class HUD:
         tk.Label(esq, text="assistente pessoal do Joao  •  nuvem gratuita + reserva local", font=("Bahnschrift", 11), fg=CIANO, bg=FUNDO).pack(anchor="w")
         self.relogio = tk.Label(esq, text="", font=("Bahnschrift", 12), fg=TENUE, bg=FUNDO)
         self.relogio.pack(anchor="w", pady=(2, 0))
-        self.tam = int(560 * s)
+        self.tam = int(460 * s)
         self.canvas = tk.Canvas(esq, width=self.tam, height=self.tam, bg=FUNDO, highlightthickness=0)
         self.canvas.pack(pady=(int(6 * s), 0))
         self.status = tk.Label(esq, text=STATUS["carregando"], font=("Bahnschrift", 13), fg=TENUE, bg=FUNDO)
@@ -1035,7 +1031,8 @@ class HUD:
                                fg=FUNDO, bg=CIANO, activebackground=GELO, activeforeground=FUNDO,
                                relief="flat", bd=0, padx=int(36 * s), pady=int(8 * s), takefocus=0, cursor="hand2")
         self.botao.pack()
-        tk.Label(esq, text="Segure ESPAÇO para falar, solte para enviar. Esc fecha.", font=("Bahnschrift", 10),
+        tk.Label(esq, text="PYTHON  •  INGLÊS  •  RESUMO DO DIA  •  MÚSICA", font=("Bahnschrift", 11, "bold"), fg=CIANO, bg=FUNDO).pack(pady=(int(12*s),0))
+        tk.Label(esq, text="Diga: treino de Python, treino de inglês ou resumo do dia. Segure ESPAÇO para falar.", font=("Bahnschrift", 10),
                  fg=TENUE, bg=FUNDO).pack(pady=(int(10 * s), 0))
 
         dire = tk.Frame(root, bg=FUNDO)
