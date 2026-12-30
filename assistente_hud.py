@@ -18,8 +18,8 @@ LIMIAR_FALA = float(sys.argv[4]) if len(sys.argv) > 4 else 0.05
 MODELO = sys.argv[5] if len(sys.argv) > 5 else "qwen3.5:2b"
 
 # Paleta: azul-noite, anel ciano e um coral só para erros.
-FUNDO = "#070510"
-PAINEL = "#100B24"
+FUNDO = "#03070D"  # v19 ultra
+PAINEL = "#081120"
 AZUL_ESCURO = "#2A1B5E"
 AZUL = "#7C5CFF"
 CIANO = "#00E5FF"
@@ -1011,18 +1011,22 @@ class HUD:
         s = self.s
         root.title("Jarvis")
         root.configure(bg=FUNDO)
-        root.geometry("%dx%d" % (int(1040 * s), int(690 * s)))
+        root.geometry("%dx%d" % (int(1280 * s), int(800 * s)))
+        try:
+            root.state("zoomed")
+        except Exception:
+            pass
         root.minsize(int(900 * s), int(620 * s))
         root.columnconfigure(1, weight=1)
         root.rowconfigure(0, weight=1)
 
         esq = tk.Frame(root, bg=FUNDO)
         esq.grid(row=0, column=0, sticky="ns", padx=(int(26 * s), int(12 * s)), pady=int(20 * s))
-        tk.Label(esq, text="JARVIS", font=("Bahnschrift", 30, "bold"), fg=GELO, bg=FUNDO).pack(anchor="w")
+        tk.Label(esq, text="J A R V I S", font=("Bahnschrift", 40, "bold"), fg=GELO, bg=FUNDO).pack(anchor="w")
         tk.Label(esq, text="assistente pessoal do Joao  •  nuvem gratuita + reserva local", font=("Bahnschrift", 11), fg=CIANO, bg=FUNDO).pack(anchor="w")
         self.relogio = tk.Label(esq, text="", font=("Bahnschrift", 12), fg=TENUE, bg=FUNDO)
         self.relogio.pack(anchor="w", pady=(2, 0))
-        self.tam = int(440 * s)
+        self.tam = int(560 * s)
         self.canvas = tk.Canvas(esq, width=self.tam, height=self.tam, bg=FUNDO, highlightthickness=0)
         self.canvas.pack(pady=(int(6 * s), 0))
         self.status = tk.Label(esq, text=STATUS["carregando"], font=("Bahnschrift", 13), fg=TENUE, bg=FUNDO)
@@ -1036,16 +1040,16 @@ class HUD:
 
         dire = tk.Frame(root, bg=FUNDO)
         dire.grid(row=0, column=1, sticky="nsew", padx=(int(12 * s), int(26 * s)), pady=int(20 * s))
-        self.log = tk.Text(dire, bg=PAINEL, fg=GELO, font=("Consolas", 12), wrap="word", bd=0,
+        self.log = tk.Text(dire, bg=PAINEL, fg=GELO, font=("Segoe UI", 14), wrap="word", bd=0,
                            highlightthickness=1, highlightbackground=AZUL_ESCURO, highlightcolor=AZUL_ESCURO,
                            padx=int(18 * s), pady=int(16 * s), state="disabled", cursor="arrow",
                            takefocus=0, spacing3=int(4 * s))
         self.log.pack(fill="both", expand=True)
         self.log.tag_configure("rot_voce", foreground=TENUE)
         self.log.tag_configure("txt_voce", foreground=GELO)
-        self.log.tag_configure("rot_jarvis", foreground=CIANO, font=("Consolas", 12, "bold"))
+        self.log.tag_configure("rot_jarvis", foreground=CIANO, font=("Segoe UI", 14, "bold"))
         self.log.tag_configure("txt_jarvis", foreground=CIANO)
-        self.log.tag_configure("sistema", foreground=TENUE, font=("Consolas", 10))
+        self.log.tag_configure("sistema", foreground="#3D5A73", font=("Segoe UI", 10))
         self.log.tag_configure("erro", foreground=ALERTA)
         self.vazio = True
         self.ultimo = None
