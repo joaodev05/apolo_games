@@ -200,7 +200,7 @@ def cerebro_stream(mensagens):
     global GEMINI_MODELO, GEMINI_KEY
     GEMINI_KEY = _ler_chave()  # V10: relê do Windows a cada pergunta
     if GEMINI_KEY:
-        for modelo in ["gemini-3.6-flash", "gemini-3.8-flash", GEMINI_MODELO, "gemini-3.1-flash-lite"]:
+        for modelo in [GEMINI_MODELO, "gemini-3.1-flash-lite", "gemini-3.6-flash"]:  # v18: rapido primeiro
             produziu = False
             try:
                 GEMINI_MODELO = modelo
@@ -1080,11 +1080,11 @@ class HUD:
                                        width=max(1, int(2 * s))) for _ in range(2)]
         self.nucleo = c.create_oval(0, 0, 0, 0, fill=FUNDO, outline=CIANO, width=max(2, int(3 * s)))
         self.ponto = c.create_oval(0, 0, 0, 0, fill=GELO, outline="")
-        self.marcas = [c.create_line(0, 0, 0, 0, fill=AZUL, width=w1) for _ in range(96)]
+        self.marcas = [c.create_line(0, 0, 0, 0, fill=AZUL, width=w1) for _ in range(144)]
         self.brilhos = [c.create_oval(0, 0, 0, 0, outline="#1B1440", width=max(2, int(10 * s))) for _ in range(3)]
         self.particulas = []
         import random as _rnd
-        for _ in range(70):
+        for _ in range(170):  # v18 design ultra
             self.particulas.append([c.create_oval(0, 0, 0, 0, fill=CIANO, outline=""),
                                     _rnd.uniform(120, 205), _rnd.uniform(0, 360),
                                     _rnd.uniform(4, 26), _rnd.uniform(1.2, 3.2)])
