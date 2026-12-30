@@ -1011,7 +1011,7 @@ class HUD:
         s = self.s
         root.title("Jarvis")
         root.configure(bg=FUNDO)
-        root.geometry("%dx%d" % (int(980 * s), int(860 * s)))  # v23 layout centro
+        root.geometry("%dx%d" % (int(980 * s), int(780 * s)))  # v23 layout centro
         root.minsize(int(900 * s), int(620 * s))
         root.columnconfigure(1, weight=1)
         root.rowconfigure(0, weight=1)
@@ -1025,7 +1025,7 @@ class HUD:
         self.relogio.pack(side="right")
         centro = tk.Frame(root, bg=FUNDO)
         centro.grid(row=1, column=0)
-        self.tam = int(430 * s)
+        self.tam = int(380 * s)
         self.canvas = tk.Canvas(centro, width=self.tam, height=self.tam, bg=FUNDO, highlightthickness=0)
         self.canvas.pack()
         self.status = tk.Label(centro, text=STATUS["carregando"], font=("Bahnschrift", 14), fg=CIANO, bg=FUNDO)
