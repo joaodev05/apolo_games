@@ -1011,40 +1011,39 @@ class HUD:
         s = self.s
         root.title("Jarvis")
         root.configure(bg=FUNDO)
-        root.geometry("%dx%d" % (int(1120 * s), int(720 * s)))  # v20 tamanho certo
+        root.geometry("%dx%d" % (int(980 * s), int(860 * s)))  # v23 layout centro
         root.minsize(int(900 * s), int(620 * s))
         root.columnconfigure(1, weight=1)
         root.rowconfigure(0, weight=1)
 
-        esq = tk.Frame(root, bg=FUNDO)
-        esq.grid(row=0, column=0, sticky="ns", padx=(int(26 * s), int(12 * s)), pady=int(20 * s))
-        tk.Label(esq, text="J A R V I S", font=("Bahnschrift", 40, "bold"), fg=GELO, bg=FUNDO).pack(anchor="w")
-        tk.Label(esq, text="assistente pessoal do Joao  •  nuvem gratuita + reserva local", font=("Bahnschrift", 11), fg=CIANO, bg=FUNDO).pack(anchor="w")
-        self.relogio = tk.Label(esq, text="", font=("Bahnschrift", 12), fg=TENUE, bg=FUNDO)
-        self.relogio.pack(anchor="w", pady=(2, 0))
-        self.tam = int(460 * s)
-        self.canvas = tk.Canvas(esq, width=self.tam, height=self.tam, bg=FUNDO, highlightthickness=0)
-        self.canvas.pack(pady=(int(6 * s), 0))
-        self.status = tk.Label(esq, text=STATUS["carregando"], font=("Bahnschrift", 13), fg=TENUE, bg=FUNDO)
-        self.status.pack(pady=(int(4 * s), int(10 * s)))
-        self.botao = tk.Button(esq, text="Segure para falar", font=("Bahnschrift", 13),
+        # v23 layout novo: nucleo no centro, conversa embaixo
+        root.columnconfigure(0, weight=1)
+        topo = tk.Frame(root, bg=FUNDO)
+        topo.grid(row=0, column=0, sticky="ew", padx=int(30*s), pady=(int(16*s),0))
+        tk.Label(topo, text="J A R V I S", font=("Bahnschrift", 34, "bold"), fg=GELO, bg=FUNDO).pack(side="left")
+        self.relogio = tk.Label(topo, text="", font=("Bahnschrift", 13), fg=TENUE, bg=FUNDO)
+        self.relogio.pack(side="right")
+        centro = tk.Frame(root, bg=FUNDO)
+        centro.grid(row=1, column=0)
+        self.tam = int(430 * s)
+        self.canvas = tk.Canvas(centro, width=self.tam, height=self.tam, bg=FUNDO, highlightthickness=0)
+        self.canvas.pack()
+        self.status = tk.Label(centro, text=STATUS["carregando"], font=("Bahnschrift", 14), fg=CIANO, bg=FUNDO)
+        self.status.pack(pady=(0, int(8*s)))
+        self.botao = tk.Button(centro, text="●  SEGURE PARA FALAR", font=("Bahnschrift", 14, "bold"),
                                fg=FUNDO, bg=CIANO, activebackground=GELO, activeforeground=FUNDO,
-                               relief="flat", bd=0, padx=int(36 * s), pady=int(8 * s), takefocus=0, cursor="hand2")
+                               relief="flat", bd=0, padx=int(44*s), pady=int(10*s), takefocus=0, cursor="hand2")
         self.botao.pack()
-        tk.Label(esq, text="PYTHON  •  INGLÊS  •  RESUMO DO DIA  •  MÚSICA", font=("Bahnschrift", 11, "bold"), fg=CIANO, bg=FUNDO).pack(pady=(int(12*s),0))
-        tk.Label(esq, text="Diga: treino de Python, treino de inglês ou resumo do dia. Segure ESPAÇO para falar.", font=("Bahnschrift", 10),
-                 fg=TENUE, bg=FUNDO).pack(pady=(int(10 * s), 0))
-
+        tk.Label(centro, text="PYTHON   •   INGLÊS   •   RESUMO DO DIA   •   MÚSICA", font=("Bahnschrift", 12, "bold"), fg=TENUE, bg=FUNDO).pack(pady=(int(12*s),0))
         dire = tk.Frame(root, bg=FUNDO)
-        dire.grid(row=0, column=1, sticky="nsew", padx=(int(12 * s), int(26 * s)), pady=int(20 * s))
-        self.log = tk.Text(dire, bg=PAINEL, fg=GELO, font=("Segoe UI", 14), wrap="word", bd=0,
+        dire.grid(row=2, column=0, sticky="ew", padx=int(30*s), pady=(int(14*s), int(18*s)))
+        self.log = tk.Text(dire, bg=PAINEL, fg=GELO, font=("Segoe UI", 13), wrap="word", bd=0, height=5,
                            highlightthickness=1, highlightbackground=AZUL_ESCURO, highlightcolor=AZUL_ESCURO,
-                           padx=int(18 * s), pady=int(16 * s), state="disabled", cursor="arrow",
-                           takefocus=0, spacing3=int(4 * s))
-        self.log.pack(fill="both", expand=True)
+                           padx=int(18*s), pady=int(12*s), state="disabled", cursor="arrow", takefocus=0, spacing3=int(4*s))
+        self.log.pack(fill="x")
         self.log.tag_configure("rot_voce", foreground=TENUE)
         self.log.tag_configure("txt_voce", foreground=GELO)
-        self.log.tag_configure("rot_jarvis", foreground=CIANO, font=("Segoe UI", 14, "bold"))
+        self.log.tag_configure("rot_jarvis", foreground=CIANO, font=("Segoe UI", 13, "bold"))
         self.log.tag_configure("txt_jarvis", foreground=CIANO)
         self.log.tag_configure("sistema", foreground="#3D5A73", font=("Segoe UI", 10))
         self.log.tag_configure("erro", foreground=ALERTA)
